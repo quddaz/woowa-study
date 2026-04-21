@@ -1,6 +1,6 @@
-오브젝트## 정적 팩토리 메소드 패턴이란?
+## 정적 팩토리 메소드 패턴이란?
 
-정적 팩토리 메소드 패턴은 개발자가 구성한 Static Method를 통해 간접적으로 생성자를 호출하는 객체를 생성하는 디자인 패턴이다.
+> 정적 팩토리 메소드 패턴은 개발자가 구성한 Static Method를 통해 간접적으로 생성자를 호출하는 객체를 생성하는 디자인 패턴이다.
 
 ```java
 public class BlackjackResult {
@@ -191,5 +191,40 @@ User.valueOf()
 - `valueOf()` → 값 기반 생성
 - `getInstance()` → 인스턴스 반환
 - `newInstance()` → 새로운 인스턴스 생성
+--- 
+### 나만의 패턴 사용 판단 기준
 
-> [정적 팩토리 메서드(Static Factory Method)는 왜 사용할까?](https://tecoble.techcourse.co.kr/post/2020-05-26-static-factory-method/)
+#### 1. 생성에 `이름(의도)` 가 필요하다.
+
+```java
+new User(true, false, true); // ❌ 의미 모름
+
+
+User.ofAdmin(); // ✔️ 의도 명확
+User.ofGuest();
+```
+
+#### 2. 생성 방식이 여러 개이다.
+
+``` java
+User.fromOAuth(...)
+User.fromEmail(...)
+User.fromToken(...)
+```
+
+#### 3. 생성 로직이 단순하지 않고 가독성이 필요하다
+
+``` java
+public static User create(...) {
+    validate(...);
+    encryptPassword(...);
+    return new User(...);
+}
+```
+
+#### 4. 구현체를 숨기고 싶다.
+
+``` java
+List<String> list = List.of("a", "b");
+```
+
